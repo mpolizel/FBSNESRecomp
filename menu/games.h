@@ -94,7 +94,7 @@ static const GameDef g_game = {
 #elif defined(GAME_FB)
 static const GameDef g_game = {
     "FLASHBACK", "THE QUEST FOR IDENTITY", "FLASHBACK", "Flashback: The Quest for Identity Recomp",
-    "FlashbackTheQuestForIdentitySNESRecomp.exe", "mpolizel/FBSNESRecomp", "0.1.8", 0x1e6acebau,
+    "FlashbackTheQuestForIdentitySNESRecomp.exe", "mpolizel/FBSNESRecomp", "0.1.9", 0x1e6acebau,
     1, NULL, "ONE PLAYER GAME.", NULL,
     NULL, NULL, NULL, NULL, 0, NULL, NULL,
     {64, 168, 184}, {24, 88, 104}, {56, 88, 120},
