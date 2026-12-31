@@ -44,6 +44,7 @@
 
 #include "config.h"
 #include "fb_update.h"
+#include "fb_achievements.h"
 #include <string.h>
 
 #ifdef RECOMP_LAUNCHER
@@ -177,6 +178,9 @@ static void FbAfterConfig(void)
     FbUpdateCheckOnStart(SNES_GAME_VERSION);
 }
 
+static void FbRomLoaded(const uint8_t *rom, size_t size) { (void)rom; (void)size; FbAchStart(); }
+static void FbAfterFrame(const SnesDesktopHostFrameStats *stats) { (void)stats; FbAchFrame(); }
+
 static const SnesDesktopHostGame kGameHost = {
     .display_name        = "Flashback: The Quest for Identity",
     .window_title        = "Flashback: The Quest for Identity",
@@ -190,6 +194,9 @@ static const SnesDesktopHostGame kGameHost = {
     .num_players         = 1,
     .shader_supported    = 1,
     .after_config        = FbAfterConfig,
+    .on_rom_loaded       = FbRomLoaded,
+    .after_run_frame     = FbAfterFrame,
+    .on_shutdown         = FbAchStop,
 #ifdef RECOMP_LAUNCHER
     .configure_launcher  = FbConfigureLauncher,
 #endif
